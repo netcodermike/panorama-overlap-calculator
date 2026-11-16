@@ -1,0 +1,5 @@
+{
+  "fieldOfViewDeg": 60,
+  "arcDeg": 180,
+  "minOverlap": 0.25
+}

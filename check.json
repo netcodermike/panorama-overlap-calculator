@@ -1,0 +1,16 @@
+{
+  "command": [
+    "{python}",
+    "app.py"
+  ],
+  "expected": {
+    "frames": 4,
+    "centerAnglesDeg": [
+      30,
+      70,
+      110,
+      150
+    ],
+    "actualOverlap": 0.333333
+  }
+}
