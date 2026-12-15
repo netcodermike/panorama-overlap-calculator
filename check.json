@@ -12,5 +12,87 @@
       150
     ],
     "actualOverlap": 0.333333
-  }
+  },
+  "edge_cases": [
+    {
+      "name": "exact minimum overlap needs only five frames",
+      "input": {
+        "fieldOfViewDeg": 0.1,
+        "arcDeg": 0.38,
+        "minOverlap": 0.3,
+        "startBearingDeg": 359.8
+      },
+      "expected": {
+        "frames": 5,
+        "actualOverlap": 0.3,
+        "centerAnglesDeg": [
+          0.05,
+          0.12,
+          0.19,
+          0.26,
+          0.33
+        ],
+        "centerBearingsDeg": [
+          359.85,
+          359.92,
+          359.99,
+          0.06,
+          0.13
+        ]
+      }
+    },
+    {
+      "name": "full loop includes closing seam",
+      "input": {
+        "fieldOfViewDeg": 120,
+        "arcDeg": 360,
+        "minOverlap": 0.25,
+        "startBearingDeg": -30
+      },
+      "expected": {
+        "frames": 4,
+        "actualOverlap": 0.25,
+        "centerAnglesDeg": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "centerBearingsDeg": [
+          330,
+          60,
+          150,
+          240
+        ]
+      }
+    },
+    {
+      "name": "single frame centers on arc",
+      "input": {
+        "fieldOfViewDeg": 60,
+        "arcDeg": 20,
+        "minOverlap": 0.3,
+        "startBearingDeg": 355
+      },
+      "expected": {
+        "frames": 1,
+        "centerAnglesDeg": [
+          10
+        ],
+        "centerBearingsDeg": [
+          5
+        ],
+        "actualOverlap": null
+      }
+    },
+    {
+      "name": "reject impossible frame count",
+      "input": {
+        "fieldOfViewDeg": 1e-200,
+        "arcDeg": 360,
+        "minOverlap": 0.9
+      },
+      "error": "10,000"
+    }
+  ]
 }
